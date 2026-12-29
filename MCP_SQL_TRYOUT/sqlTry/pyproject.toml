@@ -1,0 +1,21 @@
+[project]
+name = "sqltry"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Viktor Førrisdahl", email = "viktorkirkeby15@gmail.com" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "mcp[cli]>=2.4.1",
+    "mssql-python>=1.20.0",
+    "python-dotenv>=1.2.5",
+]
+
+[project.scripts]
+sqltry = "sqltry:main"
+
+[build-system]
+requires = ["uv_build>=0.13.6,<0.14.0"]
+build-backend = "uv_build"
