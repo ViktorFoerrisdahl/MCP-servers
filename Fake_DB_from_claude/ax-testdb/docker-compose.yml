@@ -1,0 +1,44 @@
+name: ax-testdb
+
+services:
+  ax-sql:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    platform: linux/amd64          # emuleres automatisk paa Apple Silicon
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_PID: Developer
+      MSSQL_SA_PASSWORD: ${MSSQL_SA_PASSWORD:?Kopier .env.example til .env foerst}
+    ports:
+      - "127.0.0.1:${AX_PORT:-1433}:1433"   # kun synlig fra din egen maskine
+    volumes:
+      - ax-data:/var/opt/mssql
+    networks: [ax-net]
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -P \"$$MSSQL_SA_PASSWORD\" -Q 'SELECT 1' -b -o /dev/null"]
+      interval: 5s
+      timeout: 5s
+      retries: 40
+      start_period: 20s
+
+  # Koerer een gang, opretter databasen og stopper igen.
+  ax-init:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    platform: linux/amd64
+    depends_on:
+      ax-sql:
+        condition: service_healthy
+    environment:
+      MSSQL_SA_PASSWORD: ${MSSQL_SA_PASSWORD}
+      MCP_READER_PASSWORD: ${MCP_READER_PASSWORD:?Kopier .env.example til .env foerst}
+    volumes:
+      - ./init:/init:ro
+    networks: [ax-net]
+    entrypoint: ["/bin/bash", "/init/init.sh"]
+    restart: "no"
+
+volumes:
+  ax-data:
+
+networks:
+  ax-net:
+    name: ax-net
