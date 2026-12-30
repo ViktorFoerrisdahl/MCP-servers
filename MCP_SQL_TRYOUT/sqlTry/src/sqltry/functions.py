@@ -11,7 +11,7 @@ load_dotenv()
 conn = connect(getenv("SQL_CONNECTION_STRING"))
 
 
-def ShowAllTables() -> list[str]:
+def ShowAllTables() -> str:
     SQL_QUERY = """
     SELECT TABLE_NAME 
     FROM INFORMATION_SCHEMA.TABLES 
@@ -28,7 +28,7 @@ def ShowAllTables() -> list[str]:
     for r in result:
         result_list.append(r[0])
     
-    return result_list
+    return json.dumps(result_list)
 
 # def lagerbeholdningPaaVarer(text:str) -> list[dict]:
 #     SQL_QUERY = """

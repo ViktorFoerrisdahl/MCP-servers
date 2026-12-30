@@ -4,7 +4,7 @@ from sqltry import functions
 mcp = MCPServer("SQL_MCP")
 
 @mcp.tool()
-def ListAllTables() -> list[str]:
+def ListAllTables() -> str:
     """
     Brief:
     This tool return a list of all the tables that are in the database currently.
