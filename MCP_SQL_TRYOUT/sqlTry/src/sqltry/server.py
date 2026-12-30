@@ -7,7 +7,7 @@ mcp = MCPServer("SQL_MCP")
 def ListAllTables() -> list[str]:
     """
     Brief:
-    This tool return a list of all the tables that are in the database currently.
+    Returns the names of all tables in the Dynamics database as a JSON list. Call this first to find valid table names.
 
     Args:
     No arguments needed
