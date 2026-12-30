@@ -4,7 +4,7 @@ from sqltry import functions
 mcp = MCPServer("SQL_MCP")
 
 @mcp.tool()
-def ListAllTables() -> list[str]:
+def ListAllTables() -> str:
     """
     Brief:
     Returns the names of all tables in the Dynamics database as a JSON list. Call this first to find valid table names.
